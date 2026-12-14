@@ -24,6 +24,17 @@ describe("sanitizeFilenameForDisplay", () => {
     expect(sanitizeFilenameForDisplay("a".repeat(121))).toBe("a".repeat(120));
   });
 
+  it.each([".", "..", "/uploads/.", "C:\\uploads\\..", " .\t. "])(
+    "uses a fallback for the directory component %j",
+    (filename) => {
+      expect(sanitizeFilenameForDisplay(filename)).toBe("upload");
+    },
+  );
+
+  it("preserves a filename beginning with a dot", () => {
+    expect(sanitizeFilenameForDisplay("/uploads/.photo.jpg")).toBe(".photo.jpg");
+  });
+
   it("removes trailing spaces exposed by truncation", () => {
     expect(sanitizeFilenameForDisplay(`${"a".repeat(119)} b.jpg`)).toBe("a".repeat(119));
   });
