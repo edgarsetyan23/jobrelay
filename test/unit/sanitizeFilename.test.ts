@@ -16,12 +16,16 @@ describe("sanitizeFilenameForDisplay", () => {
     },
   );
 
-  it.each([undefined, "", "\n\t", "<>?!", "/uploads/", "C:\\uploads\\"])("uses a fallback for %j", (filename) => {
+  it.each([undefined, "", "   ", "\n\t", "<>?!", "/uploads/", "C:\\uploads\\"])("uses a fallback for %j", (filename) => {
     expect(sanitizeFilenameForDisplay(filename)).toBe("upload");
   });
 
   it("limits the display label to 120 characters", () => {
     expect(sanitizeFilenameForDisplay("a".repeat(121))).toBe("a".repeat(120));
+  });
+
+  it("trims leading spaces before applying the display limit", () => {
+    expect(sanitizeFilenameForDisplay(`${" ".repeat(120)}photo.jpg`)).toBe("photo.jpg");
   });
 
   it("removes trailing spaces exposed by truncation", () => {
