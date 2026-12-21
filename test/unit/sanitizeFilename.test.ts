@@ -27,4 +27,10 @@ describe("sanitizeFilenameForDisplay", () => {
   it("removes trailing spaces exposed by truncation", () => {
     expect(sanitizeFilenameForDisplay(`${"a".repeat(119)} b.jpg`)).toBe("a".repeat(119));
   });
+
+  it("trims surrounding spaces without counting leading spaces toward the limit", () => {
+    const name = "a".repeat(120);
+    expect(sanitizeFilenameForDisplay(`  ${name}  `)).toBe(name);
+    expect(sanitizeFilenameForDisplay("  my photo.jpg  ")).toBe("my photo.jpg");
+  });
 });
