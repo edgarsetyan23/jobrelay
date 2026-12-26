@@ -20,6 +20,10 @@ describe("sanitizeFilenameForDisplay", () => {
     expect(sanitizeFilenameForDisplay(filename)).toBe("upload");
   });
 
+  it("trims padding while preserving spaces inside the filename", () => {
+    expect(sanitizeFilenameForDisplay("  my photo.jpg  ")).toBe("my photo.jpg");
+  });
+
   it("limits the display label to 120 characters", () => {
     expect(sanitizeFilenameForDisplay("a".repeat(121))).toBe("a".repeat(120));
   });
