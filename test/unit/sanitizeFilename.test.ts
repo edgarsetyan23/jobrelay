@@ -20,6 +20,14 @@ describe("sanitizeFilenameForDisplay", () => {
     expect(sanitizeFilenameForDisplay(filename)).toBe("upload");
   });
 
+  it.each([".", "/uploads/..", " .?. "])("falls back for a directory marker after cleaning %j", (filename) => {
+    expect(sanitizeFilenameForDisplay(filename)).toBe("upload");
+  });
+
+  it("preserves named dotfiles", () => {
+    expect(sanitizeFilenameForDisplay(".photo.jpg")).toBe(".photo.jpg");
+  });
+
   it("limits the display label to 120 characters", () => {
     expect(sanitizeFilenameForDisplay("a".repeat(121))).toBe("a".repeat(120));
   });
