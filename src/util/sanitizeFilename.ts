@@ -7,6 +7,6 @@
 export function sanitizeFilenameForDisplay(rawName: string | undefined): string {
   if (!rawName) return "upload";
   const base = rawName.slice(Math.max(rawName.lastIndexOf("/"), rawName.lastIndexOf("\\")) + 1);
-  const cleaned = base.replace(/[^\w.\- ]/g, "").trim();
-  return (cleaned || "upload").slice(0, 120).trimEnd();
+  const cleaned = base.replace(/[^\w.\- ]/g, "").trimStart().slice(0, 120).trimEnd();
+  return cleaned || "upload";
 }
