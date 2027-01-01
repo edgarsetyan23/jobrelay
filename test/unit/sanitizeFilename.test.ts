@@ -20,8 +20,8 @@ describe("sanitizeFilenameForDisplay", () => {
     expect(sanitizeFilenameForDisplay(filename)).toBe("upload");
   });
 
-  it("limits the display label to 120 characters", () => {
-    expect(sanitizeFilenameForDisplay("a".repeat(121))).toBe("a".repeat(120));
+  it("removes leading spaces before applying the 120-character limit", () => {
+    expect(sanitizeFilenameForDisplay("  " + "a".repeat(121))).toBe("a".repeat(120));
   });
 
   it("removes trailing spaces exposed by truncation", () => {
